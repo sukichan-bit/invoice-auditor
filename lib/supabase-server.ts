@@ -15,7 +15,7 @@ const stubClient = {
     signOut: async () => ({ error: null }),
   },
   from: () => ({
-    select: () => ({ order: () => ({ data: [], error: null }), data: [], error: null }),
+    select: () => ({ order: () => ({ data: [], error: null, limit: () => ({ data: [], error: null }) }), data: [], error: null }),
     insert: () => ({ select: () => ({ single: () => ({ data: null, error: { message: 'Supabase not configured' } }) }) }),
     delete: () => ({ eq: () => ({ data: null, error: null }) }),
     eq: () => ({ single: () => ({ data: null, error: { message: 'Not found' } }), data: [], error: null }),
