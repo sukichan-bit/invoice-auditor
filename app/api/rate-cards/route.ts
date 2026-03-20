@@ -23,14 +23,6 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient()
-    const {
-      data: { session },
-    } = await supabase.auth.getSession()
-
-    if (!session) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
     const formData = await request.formData()
     const name = formData.get('name') as string
     const carrier = formData.get('carrier') as string
@@ -54,7 +46,6 @@ export async function POST(request: NextRequest) {
         carrier,
         entries,
         file_name: file.name,
-        created_by: session.user.id,
       })
       .select()
       .single()

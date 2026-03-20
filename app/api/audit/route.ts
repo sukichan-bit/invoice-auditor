@@ -28,14 +28,6 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient()
-    const {
-      data: { session },
-    } = await supabase.auth.getSession()
-
-    if (!session) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
     const formData = await request.formData()
     const auditName =
       (formData.get('auditName') as string) ||
@@ -100,7 +92,6 @@ export async function POST(request: NextRequest) {
         flagged_count: flaggedCount,
         results: results,
         rate_card_ids: rateCardIds,
-        created_by: session.user.id,
       })
       .select()
       .single()
